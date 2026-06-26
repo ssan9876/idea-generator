@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Something — coding project idea generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🔨</text></svg>" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="brand">project idea generator</p>
+      <h1>Build <span class="hl">something</span>.</h1>
+      <p class="tagline">
+        Endless, scoped coding-project ideas — websites, tools, apps, and game mods,
+        each with a stack and a build checklist. Works fully offline; add a Claude API
+        key when you want fresh AI-invented ideas.
+      </p>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label for="filter-type">Type</label>
+        <select id="filter-type">
+          <option value="">Any type</option>
+          <option value="website">Website</option>
+          <option value="tool">Tool</option>
+          <option value="app">App</option>
+          <option value="game mod">Game mod</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-difficulty">Difficulty</label>
+        <select id="filter-difficulty">
+          <option value="">Any level</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="spacer"></div>
+      <button class="primary" id="generate">⚡ Generate idea</button>
+      <button class="ghost" id="ai-generate">✦ Generate with AI</button>
+    </section>
+
+    <div class="status" id="status"></div>
+
+    <article class="card" id="card"><!-- idea renders here --></article>
+
+    <section class="saved">
+      <h3>★ Saved ideas</h3>
+      <div id="saved-list"></div>
+    </section>
+
+    <footer>
+      No tracking · no backend · your data and API key stay in this browser.
+    </footer>
+  </div>
+
+  <!-- AI key modal -->
+  <div class="modal-backdrop" id="ai-modal">
+    <div class="modal">
+      <h3>Generate with Claude</h3>
+      <p>This calls the Anthropic API directly from your browser using <code>claude-opus-4-8</code>. Your key is sent only to api.anthropic.com.</p>
+      <input type="password" id="api-key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+      <p class="hint">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-dim)">
+          <input type="checkbox" id="remember-key" /> Remember key in this browser
+        </label>
+      </p>
+      <p class="hint">Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Note: a key used here is exposed to this page — use a key you can rotate.</p>
+      <div class="modal-actions">
+        <button class="ghost" id="modal-cancel">Cancel</button>
+        <button class="primary" id="modal-go">Generate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
